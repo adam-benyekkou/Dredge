@@ -1,0 +1,45 @@
+# Dependabot — Dredge
+#
+# Écosystèmes couverts ici : docker + github-actions, comme demandé.
+# - docker         : `Dockerfile` à la racine
+# - github-actions : `.github/workflows/docker-publish.yml`, `.github/workflows/deploy-docs.yml`
+#
+# Deux autres manifestes de dépendances existent et sont laissés de côté
+# volontairement, pour ne pas élargir le périmètre sans accord :
+# - `package.json` + `package-lock.json` (vitepress, vue)  -> ajouter un bloc npm sur "/"
+# - `pyproject.toml` ([project].dependencies : fastapi, uvicorn, boto3, ...) -> bloc pip sur "/"
+#
+# Les mises à jour majeures restent hors des groupes : une PR par majeure.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      github-actions:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      docker:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
