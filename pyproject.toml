@@ -2,6 +2,8 @@
 packages = ["app"]
 
 [project]
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 name = "dredge"
 version = "0.1.0"
 description = "Docker FinOps & Lifecycle Management Tool"

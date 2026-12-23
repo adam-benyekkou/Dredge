@@ -1,5 +1,7 @@
 # <img src="static/media/dredge_logo.png" height="32" style="vertical-align: bottom;"> Dredge
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 <div align="center">
 
 **Docker FinOps & Lifecycle Management Tool**
